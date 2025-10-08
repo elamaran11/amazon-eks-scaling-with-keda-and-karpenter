@@ -1,17 +1,17 @@
 #!/bin/bash
 echo "Setting environment variables"
 #Shared Variables
-export AWS_REGION="ap-southeast-2"
+export AWS_REGION="us-west-2"
 export ACCOUNT_ID="$(aws sts get-caller-identity --query Account --output text)"
 export TEMPOUT=$(mktemp) 
 export DYNAMODB_TABLE="payments"
 
 #Cluster Variables
 export CLUSTER_NAME="eks-demo-scale"
-export K8sversion="1.28"
+export K8sversion="1.32"
 
 #Karpenter Variables
-export KARPENTER_VERSION=v0.32.0
+export KARPENTER_VERSION=v1.8.0
 
 #KEDA Variables
 export NAMESPACE=keda

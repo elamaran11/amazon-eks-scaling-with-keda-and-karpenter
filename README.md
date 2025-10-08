@@ -5,8 +5,9 @@
 <img src="https://img.shields.io/badge/AWS%20-%23FF9900.svg?&style=for-the-badge&logo=amazon-aws&logoColor=white"/> 
 <img src="https://img.shields.io/badge/docker%20-%230db7ed.svg?&style=for-the-badge&logo=docker&logoColor=white"/>
 <img src="https://img.shields.io/badge/AWS-EKS-orange"/>
-<img src="https://img.shields.io/badge/KEDA-2.5.0-blue"/>
-<img src="https://img.shields.io/badge/Karpenter-0.3.0-green"/>
+<img src="https://img.shields.io/badge/KEDA-2.16.0-blue"/>
+<img src="https://img.shields.io/badge/Karpenter-1.8.0-green"/>
+<img src="https://img.shields.io/badge/Kubernetes-1.32-purple"/>
 </p>
 
 # EKS with KEDA HPA & Karpenter cluster autoscaler
@@ -71,17 +72,17 @@ To install KEDA and Karpenter on your AWS EKS cluster, follow these steps:
 | `SQS_TARGET_DEPLOYMENT`     | The target deployment for KEDA to scale based on SQS messages.                                      |
 | `SQS_TARGET_NAMESPACE`      | The target namespace for the deployment that KEDA scales based on SQS messages.                     |
 
-4. To strat deployment run
+4. To start deployment run
     ```shell
     sh ./deployment/_main.sh
     ```
 
-5. You will be asked to verfiy the account in context
+6. You will be asked to verify the account in context
 <p align="center">
   <img  src="https://github.com/aws-samples/amazon-eks-scaling-with-keda-and-karpenter/blob/main/img/accountverify.jpg?raw=true">
 </p>
 
-6. Select your deployment option
+7. Select your deployment option
 
 <p align="center">
   <img  src="https://github.com/aws-samples/amazon-eks-scaling-with-keda-and-karpenter/blob/main/img/deploymentverify.jpg?raw=true">
@@ -89,13 +90,13 @@ To install KEDA and Karpenter on your AWS EKS cluster, follow these steps:
 
 ## 🚨🚨 Experiencing Issues 🚨🚨
 
-If you are experiencing error while deploying Karpenter, it can be due to Karpenter repository currently supports limited version and you may be havign old version in environmentVariables.sh. Please follow steps below:
+If you are experiencing errors while deploying Karpenter, it can be due to Karpenter repository currently supporting limited versions and you may be having an old version in environmentVariables.sh. Please follow steps below:
 
-- <span style="color:green;font-weight:700;font-size:20px">Please check latest karpenter version from https://karpenter.sh -> Getting Started. environmentVariables should match with supported version</span>
+- <span style="color:green;font-weight:700;font-size:20px">Please check latest Karpenter version from https://karpenter.sh -> Getting Started. environmentVariables should match with supported version</span>
 <br>
   <img  src="https://github.com/aws-samples/amazon-eks-scaling-with-keda-and-karpenter/blob/main/img/Karpenterversion.jpg">
 
-- <span style="color:green;font-weight:700;font-size:20px">Check file createkarpenter.sh under deployment-->karpenter line 80 - 90 and compare with karpneter getting started helm https://karpenter.sh/</span>
+- <span style="color:green;font-weight:700;font-size:20px">Check file createkarpenter.sh under deployment-->karpenter line 80 - 90 and compare with Karpenter getting started helm https://karpenter.sh/</span>
 <br>
 <img  src="https://github.com/aws-samples/amazon-eks-scaling-with-keda-and-karpenter/blob/main/img/karpenterhelm.jpg">
 
@@ -119,7 +120,7 @@ I have used [iTerm2](https://iterm2.com/downloads.html) on Mac with `K9s` to con
 5. Open three or more terminals, copy content from `deployment/environmentVariables.sh` and run it on all three terminal
 <img  src="https://github.com/aws-samples/amazon-eks-scaling-with-keda-and-karpenter/blob/main/img/setenv.jpg">
 
-6. In the terminal run below command to test Karpenter status. If you see error first fix it before moving furthe
+6. In the terminal run below command to test Karpenter status. If you see error first fix it before moving further
 ```
 kubectl logs -f -n karpenter -l app.kubernetes.io/name=karpenter -c controller
 
@@ -137,7 +138,7 @@ kubectl logs -f -n karpenter -l app.kubernetes.io/name=karpenter -c controller
    ```
 <img  src="https://github.com/aws-samples/amazon-eks-scaling-with-keda-and-karpenter/blob/main/img/runloadscript.jpg">
 
-8. Pod sclaing using KEDA
+8. Pod scaling using KEDA
 <img  src="https://github.com/aws-samples/amazon-eks-scaling-with-keda-and-karpenter/blob/main/img/podscaling.jpg">
 
 9. Node scaling using Karpenter
@@ -149,12 +150,12 @@ kubectl logs -f -n karpenter -l app.kubernetes.io/name=karpenter -c controller
    cd amazon-eks-scaling-with-keda-and-karpenter
    ```
 
-2. To strat cleanup
+2. To start cleanup
     ```shell
     sh ./cleanup.sh
     ```
 
-This will delelte all the AWS services and workloads created for the solution.
+This will delete all the AWS services and workloads created for the solution.
 ## Configuration
 
 The repository contains the necessary configuration files for deploying KEDA and Karpenter. You can modify these files to suit your specific requirements. Here are some important files to note:

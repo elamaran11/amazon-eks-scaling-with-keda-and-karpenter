@@ -89,7 +89,7 @@ kubectl annotate serviceaccount -n keda-test keda-service-account eks.amazonaws.
 
 #Deploy KEDA value
 echo "=== Deploy KEDA VALUES ==="
-./deployment/keda/values.sh
+source ./deployment/keda/values.sh
 #Install KEDA with helm 
 echo "${CYAN}Install Keda using helm" 
 helm repo add kedacore https://kedacore.github.io/charts
@@ -98,7 +98,7 @@ kubectl create namespace keda
 helm install keda kedacore/keda --values ./deployment/keda/value.yaml --namespace keda
 
 echo "${CYAN}=== Deploy KEDA Scaleobject ==="
-./deployment/keda/keda-scaleobject.sh
+source ./deployment/keda/keda-scaleobject.sh
 kubectl apply -f ./deployment/keda/kedaScaleObject.yaml
 
 # deploy the application to read queue
